@@ -86,7 +86,6 @@ func NewCircle(world *WorldCircle) *Circle {
 }
 
 func (c *Circle) Update() {
-
 	movement := resolv.NewVectorZero()
 	maxSpd := 4.0
 	friction := 0.5
