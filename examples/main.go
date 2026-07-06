@@ -187,10 +187,9 @@ func (g *Game) DrawText(screen *ebiten.Image, x, y int, textLines ...string) {
 }
 
 func (g *Game) DebugDraw(screen *ebiten.Image, space *resolv.Space) {
+	for y := 0; y < space.HeightInCells(); y++ {
 
-	for y := 0; y < space.Height(); y++ {
-
-		for x := 0; x < space.Width(); x++ {
+		for x := 0; x < space.WidthInCells(); x++ {
 
 			cell := space.Cell(x, y)
 
@@ -199,7 +198,7 @@ func (g *Game) DebugDraw(screen *ebiten.Image, space *resolv.Space) {
 			cx := float32(cell.X) * cw
 			cy := float32(cell.Y) * ch
 
-			drawColor := color.RGBA{20, 20, 20, 255}
+			drawColor := color.RGBA{20, 100, 20, 255}
 
 			if cell.IsOccupied() {
 				drawColor = color.RGBA{255, 255, 0, 255}
