@@ -82,14 +82,14 @@ func (g *Game) Init() {
     circle := resolv.NewCircle(200, 120, 8)
 
     // Add the shapes to allow them to be detected by other Shapes.
-    g.Space.Add(rect)
+    g.Space.Add(g.Rect)
     g.Space.Add(circle)
 }
 
 func (g *Game) Update() {
 
     // Check for intersection and do something for each intersection
-    g.Space.Rect.IntersectionTest(resolv.IntersectionTestSettings{
+    g.Rect.IntersectionTest(resolv.IntersectionTestSettings{
         TestAgainst: rect.SelectTouchingCells(1).FilterShapes(), // Check only shapes that are near the rectangle (within 1 cell's margin)
         OnIntersect: func(set resolv.IntersectionSet, index, max int) bool {
             fmt.Println("There was an intersection with some other object! Here's the data:", set)
