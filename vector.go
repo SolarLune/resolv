@@ -356,6 +356,10 @@ func (vec Vector) IsInside(shape IShape) bool {
 
 		for _, line := range other.Lines() {
 
+			// A horizontal edge can overlap the ray without crossing it.
+			if line.Start.Y == line.End.Y {
+				continue
+			}
 			if _, ok := line.IntersectionPointsLine(pointLine); ok {
 				contactCount++
 			}

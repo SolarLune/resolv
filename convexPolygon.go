@@ -712,6 +712,7 @@ func (line collidingLine) Vector() Vector {
 }
 
 // IntersectionPointsLine returns the intersection point of a Line with another Line as a Vector, and if the intersection was found.
+// For collinear segments sharing a nonzero length, it returns the first point of the overlap from line.Start.
 func (line collidingLine) IntersectionPointsLine(other collidingLine) (Vector, bool) {
 
 	det := (line.End.X-line.Start.X)*(other.End.Y-other.Start.Y) - (other.End.X-other.Start.X)*(line.End.Y-line.Start.Y)
@@ -737,6 +738,22 @@ func (line collidingLine) IntersectionPointsLine(other collidingLine) (Vector, b
 			return Vector{line.Start.X + (lambda * dx), line.Start.Y + (lambda * dy)}, true
 		}
 
+	} else {
+		delta := line.End.Sub(line.Start)
+		offset := other.Start.Sub(line.Start)
+		if delta.X*offset.Y != delta.Y*offset.X {
+			return Vector{}, false
+		}
+
+		// Project both endpoints onto this segment, accounting for reversed lines.
+		a := offset.Dot(delta)
+		b := other.End.Sub(line.Start).Dot(delta)
+		start := math.Max(0, math.Min(a, b))
+		lengthSquared := delta.MagnitudeSquared()
+		end := math.Min(lengthSquared, math.Max(a, b))
+		if start < end {
+			return line.Start.Add(delta.Scale(start / lengthSquared)), true
+		}
 	}
 
 	return Vector{}, false
